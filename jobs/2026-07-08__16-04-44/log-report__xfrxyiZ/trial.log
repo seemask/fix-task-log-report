@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__79994556b2bd5800f9f40ccd1e991ce2: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\skanaje\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\skanaje\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1025, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\skanaje\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1010, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\skanaje\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\skanaje\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__xfrxyiz__env --project-directory C:\Users\skanaje\Downloads\fix-task-broken\log-report\environment -f C:\Users\skanaje\AppData\Local\Temp\tmp3z6hlg7f\log-report__xfrxyiZ__env-docker-compose-resources.json -f C:\Users\skanaje\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\skanaje\AppData\Local\Temp\tmpn3dr3ehs\docker-compose-mounts.json cp main:/app/report.json jobs\2026-07-08__16-04-44\log-report__xfrxyiZ\artifacts\app\report.json. Return code: 1. Stdout:  log-report__xfrxyiz__env-main-1 Copying log-report__xfrxyiz__env-main-1:/app/report.json to jobs\2026-07-08__16-04-44\log-report__xfrxyiZ\artifacts\app\report.json
+Error response from daemon: Could not find the file /app/report.json in container b2b1b643785389ef362e3314453734d29b9b4d1f0079a37cff9c845bcc34c47c
+. Stderr: None. 

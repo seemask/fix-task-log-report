@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 4,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783541892.9302583,
+            "stop": 1783541892.960706
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.0005234220006968826,
+                "start": 1783541892.9405062,
+                "stop": 1783541892.9414566,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_nonempty",
+                "status": "passed",
+                "duration": 0.0004022960019938182,
+                "start": 1783541892.9416783,
+                "stop": 1783541892.9424615,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests_correct",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0007534310007031308,
+                "start": 1783541892.942659,
+                "stop": 1783541892.9581285,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_total_requests_correct():\n        \"\"\"criterion 2: total_requests has to match the real count from access.log\"\"\"\n        data = json.loads(REPORT_PATH.read_text())\n        expected = _expected()\n>       assert data.get(\"total_requests\") == expected[\"total_requests\"], (\n            f\"total_requests: expected {expected['total_requests']}, got {data.get('total_requests')}\"\n        )\nE       AssertionError: total_requests: expected 6, got 106\nE       assert 106 == 6\nE        +  where 106 = <built-in method get of dict object at 0x74f2762cf600>('total_requests')\nE        +    where <built-in method get of dict object at 0x74f2762cf600> = {'top_path': '/index.html', 'total_requests': 106, 'unique_ips': 3}.get\n\n/tests/test_outputs.py:44: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips_correct",
+                "status": "passed",
+                "duration": 0.0005450739990919828,
+                "start": 1783541892.9583218,
+                "stop": 1783541892.959357,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_top_path_correct",
+                "status": "passed",
+                "duration": 0.0004518330006249016,
+                "start": 1783541892.9595351,
+                "stop": 1783541892.9603307,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

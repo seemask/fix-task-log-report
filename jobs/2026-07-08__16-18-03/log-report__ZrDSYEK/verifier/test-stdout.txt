@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+../tests/test_outputs.py ..F..                                           [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_total_requests_correct __________________________
+
+    def test_total_requests_correct():
+        """criterion 2: total_requests has to match the real count from access.log"""
+        data = json.loads(REPORT_PATH.read_text())
+        expected = _expected()
+>       assert data.get("total_requests") == expected["total_requests"], (
+            f"total_requests: expected {expected['total_requests']}, got {data.get('total_requests')}"
+        )
+E       AssertionError: total_requests: expected 6, got 106
+E       assert 106 == 6
+E        +  where 106 = <built-in method get of dict object at 0x74f2762cf600>('total_requests')
+E        +    where <built-in method get of dict object at 0x74f2762cf600> = {'top_path': '/index.html', 'total_requests': 106, 'unique_ips': 3}.get
+
+/tests/test_outputs.py:44: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists
+PASSED ../tests/test_outputs.py::test_report_nonempty
+PASSED ../tests/test_outputs.py::test_unique_ips_correct
+PASSED ../tests/test_outputs.py::test_top_path_correct
+FAILED ../tests/test_outputs.py::test_total_requests_correct - AssertionError...
+========================= 1 failed, 4 passed in 0.03s ==========================
